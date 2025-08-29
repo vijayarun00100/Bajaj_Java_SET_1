@@ -1,0 +1,11 @@
+com\example\webhooksolver\service\DataLoaderService.class
+com\example\webhooksolver\controller\SqlController.class
+com\example\webhooksolver\config\AppConfig.class
+com\example\webhooksolver\entity\SqlProblem.class
+com\example\webhooksolver\repository\SqlProblemRepository.class
+com\example\webhooksolver\service\WebhookService.class
+com\example\webhooksolver\WebhookSolverApplication.class
+com\example\webhooksolver\dto\SolutionRequest.class
+com\example\webhooksolver\dto\WebhookRequest.class
+com\example\webhooksolver\dto\WebhookResponse.class
+com\example\webhooksolver\service\SqlProblemSolver.class

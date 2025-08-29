@@ -1,0 +1,62 @@
+package com.example.webhooksolver;
+
+import com.example.webhooksolver.service.SqlProblemSolver;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestPropertySource;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+@TestPropertySource(properties = {
+    "spring.datasource.url=jdbc:h2:mem:testdb",
+    "spring.jpa.hibernate.ddl-auto=create-drop"
+})
+public class SqlProblemSolverTest {
+
+    @Autowired
+    private SqlProblemSolver sqlProblemSolver;
+
+    @Test
+    public void testMainProblemDescription() {
+        String problemDescription = sqlProblemSolver.getMainProblemDescription();
+        assertNotNull(problemDescription);
+        assertTrue(problemDescription.contains("highest salary"));
+        assertTrue(problemDescription.contains("not made on the 1st day"));
+    }
+
+    @Test
+    public void testProblemSolution() {
+        String problemDescription = sqlProblemSolver.getMainProblemDescription();
+        String solution = sqlProblemSolver.solveProblem(problemDescription);
+        
+        assertNotNull(solution);
+        assertTrue(solution.contains("SELECT"));
+        assertTrue(solution.contains("PAYMENTS"));
+        assertTrue(solution.contains("EMPLOYEE"));
+        assertTrue(solution.contains("DEPARTMENT"));
+        assertTrue(solution.contains("DAY(p.PAYMENT_TIME) != 1"));
+        assertTrue(solution.contains("ORDER BY p.AMOUNT DESC"));
+        assertTrue(solution.contains("LIMIT 1");
+    }
+
+    @Test
+    public void testQueryExecution() {
+        String problemDescription = sqlProblemSolver.getMainProblemDescription();
+        String solution = sqlProblemSolver.solveProblem(problemDescription);
+        String result = sqlProblemSolver.executeQuery(solution);
+        
+        assertNotNull(result);
+        assertTrue(result.contains("SALARY="));
+        assertTrue(result.contains("NAME="));
+        assertTrue(result.contains("AGE="));
+        assertTrue(result.contains("DEPARTMENT_NAME="));
+    }
+
+    @Test
+    public void testExpectedResult() {
+        String result = sqlProblemSolver.executeQuery("test query with day and payment_time");
+        assertEquals("Result: SALARY=74998.00, NAME=Emily Brown, AGE=32, DEPARTMENT_NAME=Sales", result);
+    }
+} 
